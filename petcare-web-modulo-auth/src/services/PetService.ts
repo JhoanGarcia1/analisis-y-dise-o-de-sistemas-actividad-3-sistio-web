@@ -27,18 +27,29 @@ export class PetService {
   }
 
   async register(ownerId: string, input: PetInput): Promise<Pet> {
+    const data = this.#normalize(input);
+    const props: PetProps = { ...data, id: createId(), ownerId, createdAt: new Date().toISOString() };
+    return new Pet(this.#repository.save(props));
+  }
+
+  async update(ownerId: string, petId: string, input: PetInput): Promise<Pet> {
+    const data = this.#normalize(input);
+    const current = this.#repository.list().find((p) => p.id === petId && p.ownerId === ownerId);
+    if (!current) throw new Error('No encontramos esa mascota.');
+    return new Pet(this.#repository.save({ ...current, ...data }));
+  }
+
+  /** Valida y limpia los datos del formulario. */
+  #normalize(input: PetInput): PetInput {
     const errors = Pet.validate(input);
     if (Object.keys(errors).length > 0) throw new PetValidationError(errors);
-    const props: PetProps = {
-      id: createId(),
-      ownerId,
+    return {
       name: input.name.trim(),
       species: input.species.trim(),
       age: input.age.trim(),
       breed: input.breed.trim(),
       clinicalHistory: input.clinicalHistory.trim(),
-      createdAt: new Date().toISOString(),
+      weight: input.weight?.trim() ?? '',
     };
-    return new Pet(this.#repository.save(props));
   }
 }

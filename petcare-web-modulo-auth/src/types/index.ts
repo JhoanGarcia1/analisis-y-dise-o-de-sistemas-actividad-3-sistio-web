@@ -5,6 +5,7 @@ export * from './pet.types';
 export { Pet, type PetFieldErrors } from './Pet';
 export * from './catalog.types';
 export * from './reminder.types';
+export * from './appointment.types';
 export { Money } from './Money';
 export { VeterinarySearch } from './VeterinarySearch';
 export { FoodCatalog } from './FoodCatalog';

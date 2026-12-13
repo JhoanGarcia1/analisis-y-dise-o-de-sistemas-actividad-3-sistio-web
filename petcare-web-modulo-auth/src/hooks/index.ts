@@ -8,3 +8,4 @@ export { useFoodCatalog } from './useFoodCatalog';
 export { useTransport } from './useTransport';
 export { useReminders } from './useReminders';
 export { usePets } from './usePets';
+export { useAppointments } from './useAppointments';

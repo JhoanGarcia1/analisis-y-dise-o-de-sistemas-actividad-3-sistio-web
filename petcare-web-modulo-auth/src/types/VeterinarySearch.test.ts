@@ -27,4 +27,10 @@ describe('VeterinarySearch', () => {
   it('genera la ruta en Google Maps', () => {
     expect(VeterinarySearch.directionsUrl(VETERINARIES[0]!)).toContain('destination=4.8133,-75.6961');
   });
+
+  it('ordena por precio de consulta de menor a mayor (RQF 05)', () => {
+    const results = VeterinarySearch.filter(VETERINARIES, { maxDistanceKm: 50, openNow: false, open24h: false, weekends: false, priceLevels: [], order: 'precio' }, monday10am);
+    const prices = results.map((v) => v.consultPrice);
+    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+  });
 });

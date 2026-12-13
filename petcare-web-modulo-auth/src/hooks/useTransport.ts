@@ -11,16 +11,31 @@ export function useTransport(ownerId: string | null, service: TransportService =
     [ownerId, service, version],
   );
 
+  const crateIds = useMemo(
+    () => (ownerId ? service.crateOptionIds(ownerId) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ownerId, service, version],
+  );
+
   const request = useCallback(
-    async (optionId: string) => {
+    async (optionId: string, withCrate = false) => {
       if (!ownerId) return;
-      await service.request(ownerId, optionId);
+      await service.request(ownerId, optionId, withCrate);
       setVersion((v) => v + 1);
     },
     [ownerId, service],
   );
 
-  return { requestedIds, request };
+  const cancel = useCallback(
+    async (optionId: string) => {
+      if (!ownerId) return;
+      await service.cancel(ownerId, optionId);
+      setVersion((v) => v + 1);
+    },
+    [ownerId, service],
+  );
+
+  return { requestedIds, crateIds, request, cancel };
 }
 
 const defaultService = new TransportService();

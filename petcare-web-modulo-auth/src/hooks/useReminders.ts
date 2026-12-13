@@ -22,5 +22,23 @@ export function useReminders(ownerId: string | null, service: ReminderService = 
     [ownerId, service],
   );
 
-  return { reminders, addReminder };
+  const updateReminder = useCallback(
+    async (id: string, input: ReminderInput) => {
+      if (!ownerId) throw new Error('Inicia sesión para editar recordatorios.');
+      await service.update(ownerId, id, input);
+      setVersion((v) => v + 1);
+    },
+    [ownerId, service],
+  );
+
+  const removeReminder = useCallback(
+    (id: string) => {
+      if (!ownerId) return;
+      service.remove(ownerId, id);
+      setVersion((v) => v + 1);
+    },
+    [ownerId, service],
+  );
+
+  return { reminders, addReminder, updateReminder, removeReminder };
 }

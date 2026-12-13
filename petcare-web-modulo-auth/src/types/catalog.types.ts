@@ -20,12 +20,16 @@ export interface Veterinary {
   image: string;
 }
 
+export type VeterinaryOrder = 'distancia' | 'precio';
+
 export interface VeterinaryFilter {
   maxDistanceKm: number;
   openNow: boolean;
   open24h: boolean;
   weekends: boolean;
   priceLevels: PriceLevel[];
+  /** Criterio de orden; por defecto, cercanía. 'precio' va de menor a mayor (RQF 05). */
+  order?: VeterinaryOrder;
 }
 
 export type PetType = 'perro' | 'gato';

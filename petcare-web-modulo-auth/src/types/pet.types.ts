@@ -5,6 +5,8 @@ export interface PetInput {
   age: string;
   breed: string;
   clinicalHistory: string;
+  /** Peso en kilogramos (opcional). */
+  weight?: string;
 }
 
 export interface PetProps extends PetInput {

@@ -22,5 +22,14 @@ export function usePets(ownerId: string | null, service: PetService = defaultSer
     [ownerId, service],
   );
 
-  return { pets, registerPet };
+  const updatePet = useCallback(
+    async (petId: string, input: PetInput) => {
+      if (!ownerId) throw new Error('Inicia sesión para actualizar tu mascota.');
+      await service.update(ownerId, petId, input);
+      setVersion((v) => v + 1);
+    },
+    [ownerId, service],
+  );
+
+  return { pets, registerPet, updatePet };
 }

@@ -6,5 +6,6 @@ export { ApiClient, ApiError } from './ApiClient';
 export { LocalStorageRepository, createId, type KeyValueStorage } from './LocalStorageRepository';
 export { PetService, PetValidationError } from './PetService';
 export { ReminderService } from './ReminderService';
+export { AppointmentService } from './AppointmentService';
 export { TransportService, type TransportRequest } from './TransportService';
 export { LocalCatalogApi } from './LocalCatalogApi';

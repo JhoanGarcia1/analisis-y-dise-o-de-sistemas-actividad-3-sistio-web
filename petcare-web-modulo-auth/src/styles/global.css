@@ -1707,3 +1707,52 @@ button.filter-tag-gray {
     outline: none;
 }
 
+/* Acciones de tarjetas, accesos de cuenta, guacal, mascotas y citas */
+.card-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.shortcuts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 0 8px 10px;
+}
+
+.crate-option {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.56rem;
+    font-weight: 600;
+}
+
+.account-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 10px 12px;
+}
+
+.account-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.account-card {
+    background-color: var(--color-card-gray);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+
+.vet-card-actions {
+    row-gap: 7px;
+}

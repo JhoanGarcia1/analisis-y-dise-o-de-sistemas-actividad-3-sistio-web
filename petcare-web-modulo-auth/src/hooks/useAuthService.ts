@@ -17,6 +17,8 @@ export const AUTH_ROUTES = {
   food: '/alimento',
   transport: '/transporte',
   reminders: '/calendario',
+  pets: '/mascotas',
+  appointments: '/citas',
 } as const;
 
 /** Inyecta la instancia de Clerk en el servicio de dominio (una sola instancia por proveedor). */

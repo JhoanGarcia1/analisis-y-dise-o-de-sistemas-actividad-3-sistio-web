@@ -29,7 +29,7 @@ export class VeterinarySearch {
     return vet.open24h ? 'Abierto 24 horas' : `Abierto hasta las ${vet.closesAt}`;
   }
 
-  /** Aplica los filtros y ordena por cercanía. */
+  /** Aplica los filtros y ordena por cercanía o por precio de consulta (menor a mayor). */
   static filter(vets: Veterinary[], filter: VeterinaryFilter, now: Date = new Date()): Veterinary[] {
     return vets
       .filter((v) => v.distanceKm <= filter.maxDistanceKm)
@@ -37,7 +37,7 @@ export class VeterinarySearch {
       .filter((v) => !filter.open24h || v.open24h)
       .filter((v) => !filter.weekends || v.openWeekends || v.open24h)
       .filter((v) => filter.priceLevels.length === 0 || filter.priceLevels.includes(VeterinarySearch.priceLevel(v)))
-      .sort((a, b) => a.distanceKm - b.distanceKm);
+      .sort((a, b) => (filter.order === 'precio' ? a.consultPrice - b.consultPrice : 0) || a.distanceKm - b.distanceKm);
   }
 
   static directionsUrl(vet: Veterinary): string {
